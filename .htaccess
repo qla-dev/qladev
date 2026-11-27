@@ -20,6 +20,7 @@ RewriteRule ^redeploy\.php$ - [L]
 RewriteRule ^gta-vi-ai-companion/setup\.php$ dist/gta-setup.php [L]
 RewriteRule ^gta-vi-ai-companion/endpoints(/.*)?$ dist/gta-vi-ai-companion/endpoints$1 [L]
 RewriteRule ^gta-vi-ai-companion$ /gta-vi-ai-companion/ [R=301,L]
+RewriteRule ^gta-vi-ai-companion/redeploy\.php$ dist/gta-vi-ai-companion/web/redeploy.php [L]
 RewriteRule ^gta-vi-ai-companion/(.*)$ dist/gta-vi-ai-companion/web/dist/$1 [L]
 
 # Hideya's Laravel API is deployed in dist/hideya/endpoints; hand every
