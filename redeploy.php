@@ -108,6 +108,49 @@ $step = static function (string $label, string $command, string $cwd) use ($writ
     }
 };
 
+// Update the ABC public website on the shared checkout without running backend deployment commands.
+if (PHP_SAPI !== 'cli' && ($_GET['scope'] ?? null) === 'abc-public') {
+    if (($_SERVER['REQUEST_METHOD'] ?? null) !== 'POST') {
+        http_response_code(405);
+        header('Allow: POST');
+        $write("Use POST to deploy the ABC public website.\n");
+        exit(1);
+    }
+
+    $abcRepo = null;
+    foreach ([$siteDir.'/dist/abc', $siteDir.'/abc'] as $candidate) {
+        $candidate = realpath($candidate);
+        if ($candidate === false || ! is_dir($candidate.'/.git') || ! is_file($candidate.'/backend/public/index.php')) {
+            continue;
+        }
+        $origin = trim((string) shell_exec('git -C '.escapeshellarg($candidate).' remote get-url origin'));
+        if (preg_match('~^(?:https://github\.com/|git@github\.com:)qla-dev/abc-doctor(?:\.git)?$~i', $origin)) {
+            $abcRepo = $candidate;
+            break;
+        }
+    }
+
+    if ($abcRepo === null) {
+        $fail('The shared ABC Doctors checkout was not found.');
+    }
+
+    $step('Fetching ABC Doctors main', 'git fetch --no-tags origin main', $abcRepo);
+    $files = shell_exec('git -C '.escapeshellarg($abcRepo).' diff --name-only HEAD FETCH_HEAD');
+    if ($files === null) {
+        $fail('Could not inspect the ABC Doctors changes.');
+    }
+    foreach (preg_split('/\R/', trim($files), -1, PREG_SPLIT_NO_EMPTY) as $file) {
+        if (! preg_match('~^backend/(?:app/Support/PublicSiteLanguage\.php|lang/(?:bs|en|de)/legal\.php|landing/src/(?:main\.jsx|copy\.js)|public/landing/[a-zA-Z0-9_./-]+|resources/views/(?:landing|legal/page)\.blade\.php|routes/web\.php|tests/Feature/AccountPrivacyTest\.php)$~D', $file)) {
+            $fail('ABC public deployment would include another change: '.$file);
+        }
+    }
+
+    $step('Updating the ABC public website', 'git merge --ff-only FETCH_HEAD', $abcRepo);
+    $step('Publishing ABC landing assets', 'php backend/public/redeploy-landing.php', $abcRepo);
+    $write("ABC public website deployment complete.\n");
+    exit(0);
+}
+
 $startedAt = time();
 $quotedBranch = escapeshellarg($branch);
 
