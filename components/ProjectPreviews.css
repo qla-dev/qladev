@@ -1,0 +1,171 @@
+/* Distinct per-project preview components for the Selected projects section.
+   Each renders inside .home-project-preview (box + header styled in HomeExperience.css). */
+
+.home-proj-node {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #39547a;
+  border-radius: 50%;
+  background: #0e1d33;
+  color: #a9c8ec;
+}
+
+/* Stage flow (eNalog, trackpal) */
+.home-proj-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.2rem;
+  padding: 0.95rem 0.6rem 0.35rem;
+}
+.home-proj-flow li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  min-width: 0;
+  text-align: center;
+}
+.home-proj-flow li:not(:last-child)::after {
+  position: absolute;
+  top: 1rem;
+  left: calc(50% + 1.15rem);
+  right: calc(-50% + 1.15rem);
+  height: 2px;
+  background: #27405f;
+  content: '';
+}
+.home-proj-flow li[data-state='done']:has(+ li)::after,
+.home-proj-flow li[data-state='active']:has(+ li)::after { background: var(--home-primary); }
+.home-proj-flow li[data-state='active'] .home-proj-node {
+  border-color: var(--home-primary);
+  background: #12427e;
+  color: #fff;
+  box-shadow: 0 0 0 4px #147fff22;
+}
+.home-proj-flow li[data-state='done'] .home-proj-node {
+  border-color: #2f7d6c;
+  background: #11312c;
+  color: #8fe8cf;
+}
+.home-proj-flow strong { color: #eef4ff; font: 700 0.98rem/1 'JetBrains Mono', monospace; }
+.home-proj-flow small { color: var(--home-muted); font-size: 0.66rem; line-height: 1.22; overflow-wrap: anywhere; }
+
+/* Material meter (eNalog) */
+.home-proj-meter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  padding: 0.5rem 0.75rem 0.8rem;
+}
+.home-proj-meter p { display: flex; align-items: center; gap: 0.35rem; color: var(--home-muted); font-size: 0.75rem; }
+.home-proj-meter p svg { flex: none; color: var(--home-accent); }
+.home-proj-meter strong { color: #eef4ff; font: 700 1.05rem 'JetBrains Mono', monospace; }
+.home-proj-bar { overflow: hidden; height: 0.4rem; border-radius: 1rem; background: #203552; }
+.home-proj-bar i { display: block; height: 100%; border-radius: inherit; background: var(--home-primary); }
+.home-proj-meter .home-proj-bar { grid-column: 1 / -1; }
+
+/* Balance / zone rows (trackpal, NFFIS) */
+.home-proj-rows, .home-proj-zones { display: grid; gap: 0.5rem; padding: 0.5rem 0.75rem 0.8rem; }
+.home-proj-rows li, .home-proj-zones li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+.home-proj-rows span, .home-proj-zones span { color: #dce7f5; font: 600 0.74rem 'JetBrains Mono', monospace; }
+.home-proj-rows small, .home-proj-zones small { color: var(--home-muted); font-size: 0.7rem; white-space: nowrap; }
+.home-proj-zones [data-tone='low'] .home-proj-bar i { background: #43c98a; }
+.home-proj-zones [data-tone='mid'] .home-proj-bar i { background: #f0b45c; }
+.home-proj-zones [data-tone='high'] .home-proj-bar i { background: #ef6b5c; }
+.home-proj-zones [data-tone='high'] small { color: #ff9f93; }
+
+/* Weather chips (NFFIS) */
+.home-proj-weather {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  padding: 0.85rem 0.6rem 0.35rem;
+}
+.home-proj-weather span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.16rem;
+  padding: 0.5rem 0.2rem;
+  border: 1px solid #2b425f;
+  border-radius: 0.45rem;
+  background: #0c1a2d;
+}
+.home-proj-weather svg { color: var(--home-accent); }
+.home-proj-weather [data-tone='fire'] svg { color: #ff8a6b; }
+.home-proj-weather strong { color: #eef4ff; font: 700 0.9rem 'JetBrains Mono', monospace; }
+.home-proj-weather small { color: var(--home-muted); font-size: 0.62rem; }
+
+/* Travel order (Putni nalozi) */
+.home-proj-route {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.9rem 0.75rem 0.35rem;
+  color: #e8f0fb;
+  font-weight: 650;
+  font-size: 0.88rem;
+}
+.home-proj-route svg { flex: none; color: var(--home-accent); }
+.home-proj-leg {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  border-top: 2px dashed #39547a;
+}
+.home-proj-leg svg { color: var(--home-primary); }
+.home-proj-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.2rem;
+  padding: 0.65rem 0.6rem 0.2rem;
+}
+.home-proj-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  text-align: center;
+}
+.home-proj-steps li:not(:last-child)::after {
+  position: absolute;
+  top: 1rem;
+  left: calc(50% + 1.15rem);
+  right: calc(-50% + 1.15rem);
+  height: 2px;
+  background: #27405f;
+  content: '';
+}
+.home-proj-steps li[data-state='done']:has(+ li)::after { background: #2f7d6c; }
+.home-proj-steps li[data-state='done'] .home-proj-node { border-color: #2f7d6c; background: #11312c; color: #8fe8cf; }
+.home-proj-steps li[data-state='active'] .home-proj-node {
+  border-color: var(--home-primary);
+  background: #12427e;
+  color: #fff;
+  box-shadow: 0 0 0 4px #147fff22;
+}
+.home-proj-steps small { color: var(--home-muted); font-size: 0.66rem; }
+.home-proj-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.3rem 0.75rem 0.8rem;
+}
+.home-proj-foot span { display: flex; align-items: center; gap: 0.35rem; color: var(--home-muted); font-size: 0.76rem; }
+.home-proj-foot svg { flex: none; color: var(--home-accent); }
+.home-proj-foot strong { color: #eef4ff; font: 720 1.05rem 'JetBrains Mono', monospace; }

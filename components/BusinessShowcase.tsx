@@ -3,6 +3,14 @@ import { ArrowUpRight } from 'lucide-react';
 import { PRODUCTS_DATA, REAL_CLIENTS } from '../constants';
 import type { Language } from '../types';
 import { DeclarationPreview } from './DeclarationPreview';
+import { ProjectPreview } from './ProjectPreviews';
+
+const PREVIEW_KIND: Record<string, string> = {
+  'eNalog.app': 'enalog',
+  'trackpal.app': 'trackpal',
+  'NFFIS': 'nffis',
+  'Putni nalozi': 'putni',
+};
 
 const projects = [
   {
@@ -10,13 +18,13 @@ const projects = [
     wordmark: '/logo-light-ai-1024x133.png',
     en: {
       category: 'Customs operations',
-      title: 'From invoice to export-ready declaration',
+      title: 'From invoice to export declaration',
       description: 'Extract invoice lines, review suggested tariff codes, and prepare the declaration for export. Customs teams can correct fields in the same workspace before generating the final document.',
       features: 'Invoice extraction · Tariff review · ASYCUDA export',
     },
     bs: {
       category: 'Carinske operacije',
-      title: 'Od fakture do deklaracije spremne za izvoz',
+      title: 'Od fakture do izvozne deklaracije',
       description: 'Očitajte stavke fakture, pregledajte prijedloge tarifnih oznaka i pripremite deklaraciju za izvoz. Carinski tim može ispraviti polja u istom radnom prostoru prije izrade završnog dokumenta.',
       features: 'Očitavanje faktura · Pregled tarifa · ASYCUDA izvoz',
     },
@@ -51,13 +59,13 @@ const projects = [
     },
     en: {
       category: 'Logistics and returns',
-      title: 'Pallet returns and client balances in one ledger',
+      title: 'Pallet returns in one clear ledger',
       description: 'Track pallet movements with QR scans, keep client balances current, and run collection workflows across transport and warehouse.',
       features: 'QR scans · Client balances · Collections',
     },
     bs: {
       category: 'Logistika i povrat',
-      title: 'Povrat paleta i stanja klijenata u jednoj evidenciji',
+      title: 'Povrat paleta u jednoj evidenciji',
       description: 'Pratite kretanje paleta QR skeniranjem, održavajte stanja klijenata ažurnim i vodite procese prikupljanja kroz transport i skladište.',
       features: 'QR skeniranje · Stanja klijenata · Prikupljanje',
     },
@@ -71,7 +79,7 @@ const projects = [
     },
     en: {
       category: 'Risk monitoring',
-      title: 'Forest-fire risk in a map-based dashboard',
+      title: 'Forest-fire risk on one live map',
       description: 'Bring weather and risk indicators together in a geographic view for monitoring and early warning.',
       features: 'Weather data · Risk analysis · Map dashboard',
     },
@@ -92,13 +100,13 @@ const projects = [
     },
     en: {
       category: 'Travel and expenses',
-      title: 'Travel orders and receipts from one phone',
+      title: 'Travel orders from one phone',
       description: 'Create travel orders, scan receipts for automatic capture, and submit for approval. Finance receives structured records ready for accounting.',
       features: 'Travel orders · Receipt scanning · Approvals',
     },
     bs: {
       category: 'Putni nalozi i troškovi',
-      title: 'Putni nalozi i računi s jednog telefona',
+      title: 'Putni nalozi s jednog telefona',
       description: 'Kreirajte putne naloge, skenirajte račune za automatsko očitavanje i pošaljite na odobrenje. Finansije dobijaju uredne zapise spremne za knjiženje.',
       features: 'Putni nalozi · Skeniranje računa · Odobrenja',
     },
@@ -169,18 +177,10 @@ export function BusinessShowcase({ lang }: { lang: Language }) {
                     {text.projectLink}<ArrowUpRight size={16} aria-hidden="true" />
                   </a>
                 </div>
-                {project.dashboard ? (
-                  <div className="home-project-preview">
-                    <header><h4>{project.dashboard[lang].title}</h4><span>{text.sample}</span></header>
-                    <dl className="home-preview-metrics">
-                      {project.dashboard[lang].labels.map((label, index) => (
-                        <div key={label}><dt>{label}</dt><dd>{project.dashboard.metrics[index]}</dd></div>
-                      ))}
-                    </dl>
-                    <p className="home-preview-task">{project.dashboard[lang].task}</p>
-                  </div>
-                ) : (
+                {project.name === 'deklarant.ai' ? (
                   <DeclarationPreview lang={lang} />
+                ) : (
+                  <ProjectPreview kind={PREVIEW_KIND[project.name] ?? ''} lang={lang} />
                 )}
               </article>
             ))}
