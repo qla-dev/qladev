@@ -48,10 +48,6 @@ RewriteRule ^bonaco$ /bonaco/ [R=301,L]
 RewriteRule ^bonaco/redeploy\.php$ dist/bonaco-redeploy.php [L]
 RewriteRule ^bonaco/(.*)$ dist/bonaco/dist/$1 [L]
 
-# ABC Doctors has one public site. Keep the historical shortcut on this domain.
-RewriteRule ^abc/dist(?:/index\.html)?/?$ https://app.abc-doctors.com/ [R=302,L]
-RewriteRule ^abc/dist/((?:(?:ba|en|de)/)?(?:privacy|support|terms|delete-account)|ba|en|de)/?$ https://app.abc-doctors.com/$1 [R=302,L]
-
 # Always serve the built entry file instead of the Vite source index.html.
 RewriteRule ^index\.html$ dist/index.html [L]
 
