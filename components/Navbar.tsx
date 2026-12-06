@@ -3,6 +3,7 @@ import { Boxes, BriefcaseBusiness, CalendarDays, LayoutGrid, Menu, Phone, Ticket
 import { Language, Translations } from '../types';
 import type { TechparkRoute } from './techpark/types';
 import { LazyImage } from './LazyImage';
+import { IntegrationsMenu } from './IntegrationsMenu';
 
 interface NavbarProps {
   lang: Language;
@@ -12,6 +13,7 @@ interface NavbarProps {
   t: Translations['nav'];
   primaryActionLabel: string;
   onNavigateHomeSection: (id: string) => void;
+  onNavigateIntegration: (category: string, title: string) => void;
   onNavigateHomeTop: () => void;
   onNavigateRoute: (path: TechparkRoute) => void;
   onNavigateTechparkSection: (sectionId: string) => void;
@@ -26,6 +28,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   t,
   primaryActionLabel,
   onNavigateHomeSection,
+  onNavigateIntegration,
   onNavigateHomeTop,
   onNavigateRoute,
   onNavigateTechparkSection,
@@ -42,7 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const logoAlt = isTechparkRoute ? 'qla.dev Techpark' : 'qla.dev';
   const logoClassName = isTechparkRoute
     ? 'block h-auto w-44 sm:w-48'
-    : 'block h-auto w-40 sm:w-44';
+    : 'block h-auto w-28 sm:w-32';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,9 +63,11 @@ export const Navbar: React.FC<NavbarProps> = ({
     setIsScrolled(scrollY > 50);
   }, [route]);
 
+  const integrationsLink = { id: 'api-integrations', label: lang === 'bs' ? 'INTEGRACIJE' : 'INTEGRATIONS' };
+  const scenariosLink = { id: 'workflows', label: lang === 'bs' ? 'SCENARIJI' : 'SCENARIOS' };
   const navLinks = [
-    { id: 'workflows', label: lang === 'bs' ? 'SCENARIJI' : 'SCENARIOS' },
-    { id: 'api-integrations', label: lang === 'bs' ? 'INTEGRACIJE' : 'INTEGRATIONS' },
+    integrationsLink,
+    scenariosLink,
     { id: 'projects', label: lang === 'bs' ? 'PROJEKTI' : 'PROJECTS' },
     { id: 'portfolio', label: t.portfolio },
     { id: 'delivery', label: lang === 'bs' ? 'REALIZACIJA' : 'DELIVERY' },
@@ -116,18 +121,16 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const mainBottomNavItems = [
     {
-      id: 'workflows',
-      label: navLinks[0].label,
-      icon: Boxes,
-      onClick: () => onNavigateHomeSection('workflows'),
-      isActive: activeHomeSection === 'workflows',
+      ...integrationsLink,
+      icon: BriefcaseBusiness,
+      onClick: () => onNavigateHomeSection(integrationsLink.id),
+      isActive: activeHomeSection === integrationsLink.id,
     },
     {
-      id: 'api-integrations',
-      label: navLinks[1].label,
-      icon: BriefcaseBusiness,
-      onClick: () => onNavigateHomeSection('api-integrations'),
-      isActive: activeHomeSection === 'api-integrations',
+      ...scenariosLink,
+      icon: Boxes,
+      onClick: () => onNavigateHomeSection(scenariosLink.id),
+      isActive: activeHomeSection === scenariosLink.id,
     },
     {
       id: 'contact',
@@ -170,7 +173,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <>
       <nav className={`fixed w-full z-50 transition-colors duration-200 ${isScrolled ? 'bg-black/95 border-b border-white/10' : isHomeRoute ? 'border-b border-white/10 bg-[#050912]/70' : 'bg-transparent'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-20" data-site-nav-bar>
             <button
               onClick={() => {
                 if (isTechparkRoute) {
@@ -196,7 +199,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             <div className="hidden xl:block">
-              <div className={`flex items-baseline ${isTechparkRoute ? 'ml-10 space-x-4' : 'space-x-0'}`}>
+              <div className={`flex ${isTechparkRoute ? 'ml-10 items-baseline space-x-4' : 'items-center'}`}>
                 {isTechparkRoute ? (
                   <>
                     <button
@@ -222,7 +225,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                     ))}
                   </>
                 ) : (
-                  navLinks.map((link) => (
+                  navLinks.map((link) => link.id === 'api-integrations' ? (
+                    <IntegrationsMenu key={link.id} lang={lang} label={link.label} onBrowse={() => handleNavClick(link)} onSelect={onNavigateIntegration} />
+                  ) : (
                     <button
                       key={link.id}
                       onClick={() => handleNavClick(link)}
@@ -308,7 +313,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {isMobileMenuOpen && (
-          <div className="xl:hidden bg-black border-b border-white/10">
+          <div className="max-h-[calc(100dvh-9rem)] overflow-y-auto overscroll-contain border-b border-white/10 bg-black xl:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
               {isTechparkRoute ? (
                 <>
@@ -335,7 +340,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                   ))}
                 </>
               ) : (
-                navLinks.map((link) => (
+                navLinks.map((link) => link.id === 'api-integrations' ? (
+                  <IntegrationsMenu
+                    key={link.id}
+                    lang={lang}
+                    label={link.label}
+                    compact
+                    onBrowse={() => handleNavClick(link)}
+                    onSelect={(category, title) => {
+                      setIsMobileMenuOpen(false);
+                      onNavigateIntegration(category, title);
+                    }}
+                  />
+                ) : (
                   <button
                     key={link.id}
                     onClick={() => handleNavClick(link)}

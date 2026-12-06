@@ -1,4 +1,4 @@
-import{c as e,B as t}from"./index-DmxRsaO9.js";import{S as n,a as s,C as r}from"./TechparkSubnav-C0CTE8Js.js";/**
+import{c as e,B as t}from"./index-BxdBg7pi.js";import{S as n,a as s,C as r}from"./TechparkSubnav-Ch18InhG.js";/**
  * @license lucide-react v0.563.0 - ISC
  *
  * This source code is licensed under the ISC license.

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronDown, ClipboardCheck, Network, RotateCcw, ShieldCheck } from 'lucide-react';
 import type { Language } from '../types';
 import { API_GROUPS, ENTERPRISE_COPY as copy } from './homeEnterpriseContent';
@@ -6,14 +6,25 @@ import { HOME_COPY } from './homeWorkflows';
 
 const CONTROL_ICONS = [ShieldCheck, ClipboardCheck, RotateCcw];
 
-export function IntegrationLibrary({ lang, category, onSelect }: { lang: Language; category: string; onSelect: (id: string) => void }) {
+export function IntegrationLibrary({ lang, category, selectedFlow, onSelect }: {
+  lang: Language;
+  category: string;
+  selectedFlow?: string;
+  onSelect: (id: string) => void;
+}) {
   const group = API_GROUPS.find((item) => item.id === category) ?? API_GROUPS[0];
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (selectedFlow) heading.current?.focus({ preventScroll: true });
+  }, [selectedFlow]);
+
   return (
     <section id="api-integrations" className="home-editorial home-library" aria-labelledby="home-library-title">
       <div className="home-container">
         <div className="home-section-heading" data-reveal>
           <p className="home-label">{copy.catalogLabel[lang]}</p>
-          <h2 id="home-library-title">{copy.catalogTitle[lang]}</h2>
+          <h2 id="home-library-title" ref={heading} tabIndex={-1}>{copy.catalogTitle[lang]}</h2>
           <p>{copy.catalogIntro[lang]}</p>
         </div>
         <div className="home-filter" role="group" aria-label={copy.catalogFilter[lang]} data-reveal>
@@ -26,7 +37,7 @@ export function IntegrationLibrary({ lang, category, onSelect }: { lang: Languag
         <div id="home-api-results" aria-live="polite">
           <ul className="home-api-list home-slide-in" key={group.id} aria-label={group.label[lang]}>
             {group.flows.map(({ brand, logo, api, title, detail }) => (
-              <li key={title.en} data-reveal>
+              <li key={title.en} data-reveal data-selected={selectedFlow === title.en ? 'true' : undefined}>
                 <div className="home-api-platform">
                   <span className="home-platform-logo">
                     {logo ? <img src={`/integration-logos/${logo}`} alt="" width="22" height="22" loading="lazy" /> : <Network size={19} aria-hidden="true" />}

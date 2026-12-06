@@ -42,6 +42,27 @@ const projects = [
     },
   },
   {
+    name: 'trackpal.app',
+    url: 'https://trackpal.app/',
+    dashboard: {
+      en: { title: 'Returns dashboard', labels: ['Pallets out', 'Awaiting return', 'Reconciled'], task: 'Client DX-12 · 40 out, 6 overdue' },
+      bs: { title: 'Panel povrata', labels: ['Palete izdane', 'Čeka povrat', 'Usklađeno'], task: 'Klijent DX-12 · 40 izdano, 6 u kašnjenju' },
+      metrics: ['128', '34', '94'],
+    },
+    en: {
+      category: 'Logistics and returns',
+      title: 'Pallet returns and client balances in one ledger',
+      description: 'Track pallet movements with QR scans, keep client balances current, and run collection workflows across transport and warehouse.',
+      features: 'QR scans · Client balances · Collections',
+    },
+    bs: {
+      category: 'Logistika i povrat',
+      title: 'Povrat paleta i stanja klijenata u jednoj evidenciji',
+      description: 'Pratite kretanje paleta QR skeniranjem, održavajte stanja klijenata ažurnim i vodite procese prikupljanja kroz transport i skladište.',
+      features: 'QR skeniranje · Stanja klijenata · Prikupljanje',
+    },
+  },
+  {
     name: 'NFFIS',
     dashboard: {
       en: { title: 'Risk monitoring dashboard', labels: ['Zones monitored', 'Elevated risk', 'Under review'], task: 'Zone B · Elevated wind and dry conditions' },
@@ -61,9 +82,31 @@ const projects = [
       features: 'Vremenski podaci · Analiza rizika · Operativna karta',
     },
   },
-].flatMap(({ name, ...details }) => {
-  const product = PRODUCTS_DATA.find(({ title }) => title === name);
-  return product?.primaryUrl ? [{ ...details, name, url: product.primaryUrl }] : [];
+  {
+    name: 'Putni nalozi',
+    url: 'https://business.qla.dev/',
+    dashboard: {
+      en: { title: 'Travel orders', labels: ['Open orders', 'Awaiting approval', 'Receipts to scan'], task: 'TO-214 · Sarajevo to Zagreb, 3 receipts' },
+      bs: { title: 'Putni nalozi', labels: ['Otvoreni nalozi', 'Čeka odobrenje', 'Računi za očitati'], task: 'PN-214 · Sarajevo, Zagreb, 3 računa' },
+      metrics: ['9', '3', '5'],
+    },
+    en: {
+      category: 'Travel and expenses',
+      title: 'Travel orders and receipts from one phone',
+      description: 'Create travel orders, scan receipts for automatic capture, and submit for approval. Finance receives structured records ready for accounting.',
+      features: 'Travel orders · Receipt scanning · Approvals',
+    },
+    bs: {
+      category: 'Putni nalozi i troškovi',
+      title: 'Putni nalozi i računi s jednog telefona',
+      description: 'Kreirajte putne naloge, skenirajte račune za automatsko očitavanje i pošaljite na odobrenje. Finansije dobijaju uredne zapise spremne za knjiženje.',
+      features: 'Putni nalozi · Skeniranje računa · Odobrenja',
+    },
+  },
+].flatMap((project) => {
+  const product = PRODUCTS_DATA.find(({ title }) => title === project.name);
+  const url = ('url' in project ? project.url : undefined) ?? product?.primaryUrl;
+  return url ? [{ ...project, url }] : [];
 });
 
 const partners = [

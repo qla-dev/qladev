@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { AccentEffectsStyles } from './components/AccentEffectsStyles';
 import { HomeExperience } from './components/HomeExperience';
+import { API_GROUPS } from './components/homeEnterpriseContent';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ScrollRootProvider } from './components/ScrollRootContext';
@@ -296,7 +297,7 @@ const getBootCampProgramIdFromLocation = (pathname: string, search: string, base
   return getBootCampProgramIdFromSearch(search);
 };
 const getAnchorNavOffset = () => {
-  const nav = document.querySelector('nav');
+  const nav = document.querySelector('[data-site-nav-bar]');
   return nav instanceof HTMLElement ? nav.offsetHeight : 80;
 };
 
@@ -316,6 +317,7 @@ const App: React.FC = () => {
     direction: TransitionDirection;
   }>({ phase: 'steady', direction: 'forward' });
   const [activeHomeSection, setActiveHomeSection] = useState<string | null>(null);
+  const [homeIntegration, setHomeIntegration] = useState<{ category: string; flow?: string }>({ category: API_GROUPS[0].id });
   const lang = displayRoute.startsWith('/techpark') ? techparkLang : siteLang;
   const t = TEXT_CONTENT[lang];
 
@@ -720,7 +722,13 @@ const App: React.FC = () => {
 
     return (
       <main>
-        <HomeExperience lang={lang} onContact={() => navigateToHomeSection('contact')} />
+        <HomeExperience
+          lang={lang}
+          onContact={() => navigateToHomeSection('contact')}
+          integrationCategory={homeIntegration.category}
+          integrationFlow={homeIntegration.flow}
+          onSelectIntegrationCategory={(category) => setHomeIntegration({ category })}
+        />
         <Contact t={t.contact} />
         <DeferredSection minHeight="60vh" placeholderId="news">
           <React.Suspense fallback={<SectionFallback minHeight="60vh" />}>
@@ -773,6 +781,10 @@ const App: React.FC = () => {
         t={t.nav}
         primaryActionLabel={primaryActionLabel}
         onNavigateHomeSection={navigateToHomeSection}
+        onNavigateIntegration={(category, flow) => {
+          setHomeIntegration({ category, flow });
+          navigateToHomeSection('api-integrations');
+        }}
         onNavigateHomeTop={navigateToHomeTop}
         onNavigateRoute={navigateToRoute}
         onNavigateTechparkSection={(sectionId) => navigateToRouteSection('/techpark', sectionId)}

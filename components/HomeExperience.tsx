@@ -7,7 +7,6 @@ import type { Language } from '../types';
 import { HOME_COPY as copy, SCENARIO_GROUPS, type Scenario } from './homeWorkflows';
 import { BusinessShowcase } from './BusinessShowcase';
 import { EnterpriseDelivery, IntegrationLibrary } from './EnterpriseSections';
-import { API_GROUPS } from './homeEnterpriseContent';
 import { HomeAgentChat } from './HomeAgentChat';
 import { HomeDataPipeline } from './HomeDataPipeline';
 import './HomeExperience.css';
@@ -133,8 +132,13 @@ function ScenarioSection({ group, lang, index }: { group: ScenarioGroup; lang: L
   );
 }
 
-export function HomeExperience({ lang, onContact }: { lang: Language; onContact: () => void }) {
-  const [integrationCategory, setIntegrationCategory] = useState(API_GROUPS[0].id);
+export function HomeExperience({ lang, onContact, integrationCategory, integrationFlow, onSelectIntegrationCategory }: {
+  lang: Language;
+  onContact: () => void;
+  integrationCategory: string;
+  integrationFlow?: string;
+  onSelectIntegrationCategory: (category: string) => void;
+}) {
   const pageRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -210,7 +214,7 @@ export function HomeExperience({ lang, onContact }: { lang: Language; onContact:
               </a>
             </div>
           </div>
-          <HomeAgentChat lang={lang} onBrowse={setIntegrationCategory} />
+          <HomeAgentChat lang={lang} onBrowse={onSelectIntegrationCategory} />
         </div>
         <nav className="home-container home-group-nav" aria-label={copy.scenarios[lang]} data-reveal>
           {SCENARIO_GROUPS.map((group, index) => {
@@ -226,7 +230,7 @@ export function HomeExperience({ lang, onContact }: { lang: Language; onContact:
         </nav>
       </section>
 
-      <IntegrationLibrary lang={lang} category={integrationCategory} onSelect={setIntegrationCategory} />
+      <IntegrationLibrary lang={lang} category={integrationCategory} selectedFlow={integrationFlow} onSelect={onSelectIntegrationCategory} />
 
       <HomeDataPipeline lang={lang} />
 

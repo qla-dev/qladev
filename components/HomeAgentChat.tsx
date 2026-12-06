@@ -177,12 +177,19 @@ export function HomeAgentChat({ lang, onBrowse }: { lang: Language; onBrowse: (c
         ))}
       </div>
       <div id="home-chat-thread" className="home-chat-thread" ref={thread} role="log" aria-label={active.agent[lang]}>
-        {[...sampleMessages, ...chat.messages].map(({ sender, text: message, embed }, index) => (
-          <div key={active.id + index} className={'home-chat-message home-chat-' + sender + (index >= sampleMessages.length ? ' home-slide-in' : '')}>
-            <span>{sender === 'user' ? text.user : active.agent[lang]}</span><p>{message}</p>
-            {embed && <HomeChatEmbed kind={embed} id={active.id} lang={lang} trackingStep={trackingStep} onReplay={replayTracking} />}
-          </div>
-        ))}
+        {[...sampleMessages, ...chat.messages].map(({ sender, text: message, embed }, index) => {
+          const live = index >= sampleMessages.length;
+          return (
+            <div
+              key={active.id + index}
+              className={'home-chat-message home-chat-' + sender + (live ? ' home-slide-in' : '')}
+              {...(live ? {} : { 'data-reveal': '' })}
+            >
+              <span>{sender === 'user' ? text.user : active.agent[lang]}</span><p>{message}</p>
+              {embed && <HomeChatEmbed kind={embed} id={active.id} lang={lang} trackingStep={trackingStep} onReplay={replayTracking} />}
+            </div>
+          );
+        })}
       </div>
       <form className="home-chat-composer" onSubmit={sendMessage}>
         <input

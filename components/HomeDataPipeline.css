@@ -26,7 +26,7 @@
   align-items: stretch;
   gap: clamp(1.25rem, 3vw, 2.6rem);
   padding-block: 0.9rem;
-  border-block: 1px solid var(--home-line);
+  border-top: 1px solid var(--home-line);
 }
 .home-pipeline-canvas, .home-pipeline-decision { min-width: 0; }
 .home-pipeline-canvas { padding: clamp(0.65rem, 2vw, 1.4rem); }
