@@ -8,7 +8,8 @@ import { HOME_COPY as copy, SCENARIO_GROUPS, type Scenario } from './homeWorkflo
 import { BusinessShowcase } from './BusinessShowcase';
 import { EnterpriseDelivery, IntegrationLibrary } from './EnterpriseSections';
 import { API_GROUPS } from './homeEnterpriseContent';
-import { HomeHeroPreview } from './HomeHeroPreview';
+import { HomeAgentChat } from './HomeAgentChat';
+import { HomeDataPipeline } from './HomeDataPipeline';
 import './HomeExperience.css';
 
 const GROUP_ICONS = [Factory, Package, ReceiptText, Wrench];
@@ -204,13 +205,12 @@ export function HomeExperience({ lang, onContact }: { lang: Language; onContact:
               <button type="button" className="home-button home-button-primary" onClick={onContact}>
                 {copy.primary[lang]}<ArrowUpRight size={17} aria-hidden="true" />
               </button>
-              <a className="home-button home-button-link" href="#workflows">
-                {copy.secondary[lang]}<ArrowDown size={17} aria-hidden="true" />
+              <a className="home-button home-button-link" href="#home-agent-message">
+                {copy.openDemo[lang]}<ArrowDown size={17} aria-hidden="true" />
               </a>
             </div>
           </div>
-
-          <HomeHeroPreview lang={lang} onBrowse={setIntegrationCategory} />
+          <HomeAgentChat lang={lang} onBrowse={setIntegrationCategory} />
         </div>
         <nav className="home-container home-group-nav" aria-label={copy.scenarios[lang]} data-reveal>
           {SCENARIO_GROUPS.map((group, index) => {
@@ -227,6 +227,8 @@ export function HomeExperience({ lang, onContact }: { lang: Language; onContact:
       </section>
 
       <IntegrationLibrary lang={lang} category={integrationCategory} onSelect={setIntegrationCategory} />
+
+      <HomeDataPipeline lang={lang} />
 
       <section id="workflows" className="home-workflows" aria-labelledby="home-workflows-title">
         <div className="home-container">

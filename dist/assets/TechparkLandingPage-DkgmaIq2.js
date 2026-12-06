@@ -1,4 +1,4 @@
-import{c as le,j as e,L as F,R as m,u as de,M as A,S as C,C as P,U as V,A as D,T as ce,X as me}from"./index-CNV3GBQu.js";import{a as _,M as K,G as pe,S as he,C as ue,p as E}from"./data-hcXU41fN.js";import{S as B}from"./SectionHeader-SCbalQhj.js";import{T as ge,a as xe}from"./TechparkPageShell-C4pe8XHB.js";import{T as be}from"./TechparkSubnav-CK8z5c3E.js";import{C as U}from"./clock-3-Be8Ezy_R.js";/**
+import{c as le,j as e,L as F,R as m,u as de,M as A,S as C,C as P,U as V,A as D,T as ce,X as me}from"./index-DmxRsaO9.js";import{a as _,M as K,G as pe,S as he,C as ue,p as E}from"./data-BLUKytuL.js";import{S as B}from"./SectionHeader-DcP0PzOj.js";import{T as ge,a as xe}from"./TechparkPageShell-CW06r8oD.js";import{T as be}from"./TechparkSubnav-C0CTE8Js.js";import{C as U}from"./clock-3-D5uZIvq5.js";/**
  * @license lucide-react v0.563.0 - ISC
  *
  * This source code is licensed under the ISC license.

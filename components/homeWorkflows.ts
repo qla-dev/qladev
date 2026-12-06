@@ -243,7 +243,7 @@ export const HOME_COPY = {
   headlineAccent: localized('business data', 'poslovnim podacima'),
   intro: localized('Connect AI to your existing ERP or CMS. Automate repetitive work, sync data across platforms, and give your team AI agents and dashboards inside the tools they already use.', 'Povežite AI s postojećim ERP-om ili CMS-om. Automatizujte ponavljajuće zadatke, uskladite podatke između platformi i uvedite AI agente i operativne panele u alate koje vaš tim već koristi.'),
   primary: localized('Discuss your integration', 'Razgovarajmo o integraciji'),
-  secondary: localized('Explore 10 scenarios', 'Istražite 10 scenarija'),
+  openDemo: localized('Try the agent', 'Isprobajte agenta'),
   scenarios: localized('Business scenarios', 'Poslovni scenariji'),
   scenarioTitle: localized('See how AI fits into the work.', 'Pogledajte kako se AI uklapa u posao.'),
   scenarioIntro: localized('Choose a scenario to see the records the agent uses, run the conversation, and review the proposed change. All records and outcomes are simulated.', 'Odaberite scenarij, pogledajte zapise koje agent koristi, pokrenite razgovor i pregledajte predloženu izmjenu. Svi zapisi i ishodi su simulirani.'),
