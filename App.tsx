@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { AccentEffectsStyles } from './components/AccentEffectsStyles';
-import { Hero } from './components/Hero';
+import { HomeExperience } from './components/HomeExperience';
+import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ScrollRootProvider } from './components/ScrollRootContext';
 import {
@@ -14,16 +15,8 @@ import {
 import { TEXT_CONTENT } from './constants';
 import { Language } from './types';
 
-const Stats = React.lazy(() => import('./components/Stats').then((module) => ({ default: module.Stats })));
-const About = React.lazy(() => import('./components/About').then((module) => ({ default: module.About })));
-const Products = React.lazy(() => import('./components/Products').then((module) => ({ default: module.Products })));
-const Services = React.lazy(() => import('./components/Services').then((module) => ({ default: module.Services })));
-const Mission = React.lazy(() => import('./components/Mission').then((module) => ({ default: module.Mission })));
-const Algorithm = React.lazy(() => import('./components/Algorithm').then((module) => ({ default: module.Algorithm })));
 const News = React.lazy(() => import('./components/News').then((module) => ({ default: module.News })));
 const BlogPage = React.lazy(() => import('./components/BlogPage').then((module) => ({ default: module.BlogPage })));
-const Portfolio = React.lazy(() => import('./components/Portfolio').then((module) => ({ default: module.Portfolio })));
-const Contact = React.lazy(() => import('./components/Contact').then((module) => ({ default: module.Contact })));
 
 const TechparkLandingPage = React.lazy(() =>
   import('./components/techpark/pages/TechparkLandingPage').then((module) => ({
@@ -194,8 +187,8 @@ interface PageMeta {
 const PAGE_META: Record<Language, Record<StaticAppRoute, PageMeta>> = {
   en: {
     '/': {
-      title: 'qla.dev - Developing the Next Generation of Tech',
-      description: 'Building powerful and tailored software and hardware for in-house teams and businesses of all sizes.',
+      title: 'qla.dev - AI Agents, Automation and Business Integrations',
+      description: 'Connect your ERP or CMS to AI agents, business automations, dashboards, and the platforms your team already uses.',
     },
     '/techpark': {
       title: 'qla.dev Techpark - Creative Tech Space for Under 18 in Sarajevo',
@@ -220,8 +213,8 @@ const PAGE_META: Record<Language, Record<StaticAppRoute, PageMeta>> = {
   },
   bs: {
     '/': {
-      title: 'qla.dev - Razvijamo novu generaciju tehnologije',
-      description: 'Gradimo moćna i prilagođena softverska i hardverska rješenja za interne potrebe i biznise svih veličina.',
+      title: 'qla.dev - AI agenti, automatizacija i poslovne integracije',
+      description: 'Povežite ERP ili CMS s AI agentima, automatizacijama, operativnim panelima i platformama koje vaš tim već koristi.',
     },
     '/techpark': {
       title: 'qla.dev Techpark - Kreativni tech prostor za djecu i mlade u Sarajevu',
@@ -310,7 +303,6 @@ const getAnchorNavOffset = () => {
 const App: React.FC = () => {
   const [siteLang, setSiteLang] = useState<Language>('en');
   const [techparkLang, setTechparkLang] = useState<Language>('bs');
-  const [startQuoteMode, setStartQuoteMode] = useState(false);
   // Keep the detected base path stable so the app works both at `/` and in a local subfolder.
   const [basePath] = useState(() => detectBasePath(window.location.pathname));
   const [route, setRoute] = useState<AppRoute>(() => normalizeRoute(window.location.pathname, basePath));
@@ -336,7 +328,8 @@ const App: React.FC = () => {
   const scrollElementIntoViewport = (targetRoute: AppRoute, element: HTMLElement, behavior: ScrollBehavior) => {
     const navOffset = getAnchorNavOffset();
     const top = Math.max(0, getScrollTop(targetRoute) + element.getBoundingClientRect().top - navOffset);
-    window.scrollTo({ top, left: 0, behavior });
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top, left: 0, behavior: reducedMotion ? 'auto' : behavior });
   };
 
   useEffect(() => {
@@ -581,7 +574,6 @@ const App: React.FC = () => {
   };
 
   const navigateToRoute = (nextRoute: AppRoute) => {
-    setStartQuoteMode(false);
     setPendingRouteSection(null);
 
     if (nextRoute !== BOOT_CAMP_ROUTE) {
@@ -603,8 +595,6 @@ const App: React.FC = () => {
   };
 
   const navigateToRouteSection = (targetRoute: AppRoute, sectionId: string) => {
-    setStartQuoteMode(false);
-
     const scrollToSection = () => {
       const target = document.getElementById(sectionId);
       if (!target) {
@@ -629,7 +619,6 @@ const App: React.FC = () => {
   };
 
   const navigateToHomeTop = () => {
-    setStartQuoteMode(false);
     setPendingRouteSection(null);
 
     if (route !== '/' || displayRoute !== '/') {
@@ -641,23 +630,7 @@ const App: React.FC = () => {
   };
 
   const handlePrimaryAction = () => {
-    if (displayRoute.startsWith('/techpark')) {
-      navigateToRoute('/techpark/sign-in');
-      return;
-    }
-
-    if (route !== '/') {
-      setStartQuoteMode(true);
-      setPendingRouteSection(null);
-      pushRoute('/');
-      return;
-    }
-
-    setStartQuoteMode(true);
-    const hero = document.getElementById('hero');
-    if (hero) {
-      scrollElementIntoViewport('/', hero, 'smooth');
-    }
+    navigateToRoute('/techpark/sign-in');
   };
 
   const primaryActionLabel = displayRoute.startsWith('/techpark')
@@ -671,7 +644,7 @@ const App: React.FC = () => {
       return;
     }
 
-    const trackedSections = ['products', 'services', 'contact'] as const;
+    const trackedSections = ['workflows', 'api-integrations', 'contact'] as const;
 
     const updateActiveHomeSection = () => {
       const probeY = window.innerHeight * 0.42;
@@ -747,63 +720,15 @@ const App: React.FC = () => {
 
     return (
       <main>
-        <Hero
-          t={t.hero}
-          lang={lang}
-          startQuoteMode={startQuoteMode}
-          setStartQuoteMode={setStartQuoteMode}
-        />
-        <DeferredSection minHeight="30vh">
-          <React.Suspense fallback={<SectionFallback minHeight="30vh" />}>
-            <Stats t={t.stats} />
-          </React.Suspense>
-        </DeferredSection>
-
-        <div className="relative bg-gradient-to-b from-blue-900 via-[#0a0f1c] to-black overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.16)_0.7px,transparent_0.7px)] [background-size:6px_6px] opacity-20 pointer-events-none"></div>
-          <DeferredSection minHeight="120vh" placeholderId="about">
-            <React.Suspense fallback={<SectionFallback minHeight="120vh" />}>
-              <About t={t.about} />
-              <Mission lang={lang} tMission={t.mission} tAlgo={t.algorithm} />
-            </React.Suspense>
-          </DeferredSection>
-        </div>
-
-        <div className="relative bg-gradient-to-b from-blue-900 via-[#0a0f1c] to-black overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.16)_0.7px,transparent_0.7px)] [background-size:6px_6px] opacity-20 pointer-events-none"></div>
-          <DeferredSection minHeight="90vh" placeholderId="products">
-            <React.Suspense fallback={<SectionFallback minHeight="90vh" />}>
-              <Products t={t.products} lang={lang} />
-            </React.Suspense>
-          </DeferredSection>
-          <DeferredSection minHeight="140vh" placeholderId="services">
-            <React.Suspense fallback={<SectionFallback minHeight="140vh" />}>
-              <Services t={t.services} />
-            </React.Suspense>
-          </DeferredSection>
-        </div>
-
-        <DeferredSection minHeight="70vh">
-          <React.Suspense fallback={<SectionFallback minHeight="70vh" />}>
-            <Algorithm lang={lang} t={t.algorithm} />
-          </React.Suspense>
-        </DeferredSection>
-        <DeferredSection minHeight="70vh" placeholderId="portfolio">
-          <React.Suspense fallback={<SectionFallback minHeight="70vh" />}>
-            <Portfolio t={t.portfolio} />
-          </React.Suspense>
-        </DeferredSection>
+        <HomeExperience lang={lang} onContact={() => navigateToHomeSection('contact')} />
+        <Contact t={t.contact} />
         <DeferredSection minHeight="60vh" placeholderId="news">
           <React.Suspense fallback={<SectionFallback minHeight="60vh" />}>
             <News
               t={t.news}
+              lang={lang}
               onNavigateToPost={(slug) => pushRoute(`/blog/${slug}`)}
             />
-          </React.Suspense>
-        </DeferredSection>
-        <DeferredSection minHeight="60vh" placeholderId="contact">
-          <React.Suspense fallback={<SectionFallback minHeight="60vh" />}>
-            <Contact t={t.contact} />
           </React.Suspense>
         </DeferredSection>
       </main>

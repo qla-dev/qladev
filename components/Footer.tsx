@@ -26,15 +26,13 @@ const SOCIAL_LINKS = [
 export const Footer: React.FC<FooterProps> = ({ route }) => {
   const isHomeRoute = route === '/';
   const isTechparkRoute = route.startsWith('/techpark');
-  const hasMobileBottomNav = isHomeRoute || isTechparkRoute;
-  const logoSrc = isTechparkRoute ? '/logo-techpark.png' : 'https://deklarant.ai/build/images/logo-qla-dark.png';
+  const spacing = isHomeRoute ? 'pt-12 pb-24 xl:py-12' : isTechparkRoute ? 'pt-12 pb-20 md:py-12' : 'py-12';
+  const logoSrc = isTechparkRoute ? '/logo-techpark.png' : '/qla-wordmark.png';
   const logoAlt = isTechparkRoute ? 'qla.dev Techpark' : 'qla.dev';
 
   return (
     <footer
-      className={`bg-black text-white border-t border-gray-900 ${
-        hasMobileBottomNav ? 'pt-12 pb-20 md:py-12' : 'py-12'
-      }`}
+      className={`bg-black text-white border-t border-gray-900 ${spacing}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
         
@@ -42,13 +40,13 @@ export const Footer: React.FC<FooterProps> = ({ route }) => {
             <img
               src={logoSrc}
               alt={logoAlt}
-              width={isTechparkRoute ? 876 : 320}
-              height={isTechparkRoute ? 330 : 100}
+              width={876}
+              height={isTechparkRoute ? 330 : 251}
               loading="eager"
               decoding="async"
               className="mb-2 block h-auto w-40 mx-auto md:mx-0"
             />
-            <p className="text-gray-500 text-sm">Shaping the tech of the future.</p>
+            {!isHomeRoute && <p className="text-gray-500 text-sm">Shaping the tech of the future.</p>}
         </div>
 
         <div className="flex gap-6 mb-6 md:mb-0">

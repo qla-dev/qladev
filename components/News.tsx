@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { BlogPost, Translations } from '../types';
+import type { BlogPost, Language, Translations } from '../types';
 
 interface NewsProps {
   t: Translations['news'];
+  lang: Language;
   onNavigateToPost: (slug: string) => void;
 }
 
-const formatDate = (date: string) =>
-  new Intl.DateTimeFormat('en-US', {
+const formatDate = (date: string, lang: Language) =>
+  new Intl.DateTimeFormat(lang === 'bs' ? 'bs-BA' : 'en-US', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -16,7 +17,7 @@ const formatDate = (date: string) =>
     .format(new Date(date))
     .toUpperCase();
 
-export const News: React.FC<NewsProps> = ({ t, onNavigateToPost }) => {
+export const News: React.FC<NewsProps> = ({ t, lang, onNavigateToPost }) => {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
 
@@ -40,25 +41,21 @@ export const News: React.FC<NewsProps> = ({ t, onNavigateToPost }) => {
   }, []);
 
   return (
-    <section id="news" className="py-16 lg:py-24 bg-qla-dark border-t border-white/5">
+    <section id="news" className="scroll-mt-20 border-t border-[#263a55] bg-[#080e19] py-16 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-6 mb-16">
-          <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight font-mono text-left uppercase whitespace-nowrap">
-            <span className="techpark-accent-slash">/</span> {t.title}
+        <div className="flex items-center gap-6 mb-16" data-reveal>
+          <h2 className="text-3xl font-bold tracking-tight text-white md:text-5xl">
+            {t.title}
           </h2>
           <div className="techpark-accent-line h-px flex-grow opacity-70" />
         </div>
 
         {status === 'loading' ? (
-          <div className="font-mono text-sm text-gray-500">LOADING NEWS…</div>
+          <p className="text-sm text-gray-400" role="status" data-reveal>{lang === 'bs' ? 'Učitavanje vijesti…' : 'Loading news…'}</p>
         ) : status === 'error' ? (
-          <div className="border-l-2 border-red-500/60 pl-6 font-mono text-sm text-gray-400">
-            NEWS IS TEMPORARILY UNAVAILABLE.
-          </div>
+          <p className="text-sm text-gray-400" role="status" data-reveal>{lang === 'bs' ? 'Vijesti su privremeno nedostupne.' : 'News is temporarily unavailable.'}</p>
         ) : posts.length === 0 ? (
-          <div className="border-l-2 border-white/10 pl-6 font-mono text-sm text-gray-500">
-            NO NEWS PUBLISHED YET.
-          </div>
+          <p className="text-sm text-gray-400" data-reveal>{lang === 'bs' ? 'Još nema objavljenih vijesti.' : 'No news published yet.'}</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {posts.map((post) => (
@@ -67,6 +64,7 @@ export const News: React.FC<NewsProps> = ({ t, onNavigateToPost }) => {
                 type="button"
                 onClick={() => onNavigateToPost(post.slug)}
                 className="group text-left"
+                data-reveal
               >
                 {post.imageUrl ? (
                   <div className="mb-5 aspect-[16/9] overflow-hidden bg-white/5">
@@ -74,18 +72,18 @@ export const News: React.FC<NewsProps> = ({ t, onNavigateToPost }) => {
                       src={post.imageUrl}
                       alt=""
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
                     />
                   </div>
                 ) : null}
                 <div className="border-l-2 border-white/10 pl-6 py-2 transition-colors duration-300 group-hover:border-blue-500">
-                  <span className="text-xs font-mono text-blue-400 mb-2 block">{formatDate(post.publishedAt)}</span>
+                  <span className="mb-2 block font-mono text-xs text-gray-400">{formatDate(post.publishedAt, lang)}</span>
                   <h3 className="text-xl font-bold text-white mb-3 transition-colors group-hover:text-blue-400">
                     {post.title}
                   </h3>
                   <p className="text-gray-400 text-sm mb-4 line-clamp-3">{post.excerpt}</p>
-                  <div className="flex items-center text-white text-xs font-bold tracking-widest opacity-0 transition-all -translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 duration-300">
-                    {t.readMore} <ArrowRight className="w-4 h-4 ml-2" />
+                  <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-white">
+                    {t.readMore}<ArrowRight className="h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" />
                   </div>
                 </div>
               </button>

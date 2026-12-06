@@ -38,7 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const techparkPeopleCount = '0/15';
   const showMobileMainBottomNav = isHomeRoute;
   const showMobileTechparkBottomNav = isTechparkRoute;
-  const logoSrc = isTechparkRoute ? '/logo-techpark.png' : 'https://deklarant.ai/build/images/logo-qla-dark.png';
+  const logoSrc = isTechparkRoute ? '/logo-techpark.png' : '/qla-wordmark.png';
   const logoAlt = isTechparkRoute ? 'qla.dev Techpark' : 'qla.dev';
   const logoClassName = isTechparkRoute
     ? 'block h-auto w-44 sm:w-48'
@@ -61,12 +61,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, [route]);
 
   const navLinks = [
-    { kind: 'anchor' as const, id: 'hero', label: t.home },
-    { kind: 'anchor' as const, id: 'news', label: t.news },
-    { kind: 'anchor' as const, id: 'products', label: t.products },
-    { kind: 'anchor' as const, id: 'services', label: t.services },
-    { kind: 'anchor' as const, id: 'portfolio', label: t.portfolio },
-    { kind: 'anchor' as const, id: 'contact', label: t.contact },
+    { id: 'workflows', label: lang === 'bs' ? 'SCENARIJI' : 'SCENARIOS' },
+    { id: 'api-integrations', label: lang === 'bs' ? 'INTEGRACIJE' : 'INTEGRATIONS' },
+    { id: 'projects', label: lang === 'bs' ? 'PROJEKTI' : 'PROJECTS' },
+    { id: 'portfolio', label: t.portfolio },
+    { id: 'delivery', label: lang === 'bs' ? 'REALIZACIJA' : 'DELIVERY' },
+    { id: 'news', label: t.news },
+    { id: 'contact', label: t.contact },
   ];
   const techparkNavLinks = [
     { id: 'techpark-ambijent', label: lang === 'bs' ? 'AMBIJENT' : 'AMBIENT' },
@@ -115,18 +116,18 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const mainBottomNavItems = [
     {
-      id: 'products',
-      label: t.products,
+      id: 'workflows',
+      label: navLinks[0].label,
       icon: Boxes,
-      onClick: () => onNavigateHomeSection('products'),
-      isActive: activeHomeSection === 'products',
+      onClick: () => onNavigateHomeSection('workflows'),
+      isActive: activeHomeSection === 'workflows',
     },
     {
-      id: 'services',
-      label: t.services,
+      id: 'api-integrations',
+      label: navLinks[1].label,
       icon: BriefcaseBusiness,
-      onClick: () => onNavigateHomeSection('services'),
-      isActive: activeHomeSection === 'services',
+      onClick: () => onNavigateHomeSection('api-integrations'),
+      isActive: activeHomeSection === 'api-integrations',
     },
     {
       id: 'contact',
@@ -167,7 +168,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <nav className={`fixed w-full z-50 transition-colors duration-200 ${isScrolled ? 'bg-black/95 border-b border-white/10' : 'bg-transparent'}`}>
+      <nav className={`fixed w-full z-50 transition-colors duration-200 ${isScrolled ? 'bg-black/95 border-b border-white/10' : isHomeRoute ? 'border-b border-white/10 bg-[#050912]/70' : 'bg-transparent'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             <button
@@ -185,8 +186,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               <img
                 src={logoSrc}
                 alt={logoAlt}
-                width={isTechparkRoute ? 876 : 320}
-                height={isTechparkRoute ? 330 : 100}
+                width={876}
+                height={isTechparkRoute ? 330 : 251}
                 loading="eager"
                 decoding="sync"
                 fetchPriority="high"
@@ -195,7 +196,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             <div className="hidden xl:block">
-              <div className="ml-10 flex items-baseline space-x-4">
+              <div className={`flex items-baseline ${isTechparkRoute ? 'ml-10 space-x-4' : 'space-x-0'}`}>
                 {isTechparkRoute ? (
                   <>
                     <button
@@ -255,7 +256,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onNavigateRoute('/techpark');
                   setIsMobileMenuOpen(false);
                 }}
-                  className="inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-sm bg-blue-600 px-5 text-sm font-bold font-mono leading-none text-white transition-all hover:bg-blue-700 hover:shadow-[0_0_15px_rgba(37,99,235,0.6)]"
+                  className="inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-sm border border-white/20 px-5 font-mono text-sm font-bold leading-none text-gray-200 transition-colors hover:border-blue-500 hover:text-white"
                 >
                   {t.techpark}
                 </button>
@@ -282,7 +283,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onNavigateRoute('/techpark');
                     setIsMobileMenuOpen(false);
                   }}
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-sm font-bold font-mono text-[11px] tracking-[0.14em] uppercase transition-all"
+                  className="rounded-sm border border-white/20 px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-gray-200 transition-colors hover:border-blue-500 hover:text-white"
                 >
                   {t.techpark}
                 </button>
@@ -296,6 +297,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               )}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                aria-expanded={isMobileMenuOpen}
+                aria-label={lang === 'bs' ? 'Navigacija' : 'Navigation menu'}
                 className="inline-flex h-[33px] w-[33px] shrink-0 items-center justify-center rounded-sm bg-gray-900 text-gray-400 transition-colors hover:bg-gray-800 hover:text-white focus:outline-none"
               >
                 {isMobileMenuOpen ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
@@ -359,7 +362,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       onNavigateRoute('/techpark');
                       setIsMobileMenuOpen(false);
                     }}
-                    className="rounded-sm bg-blue-600 px-5 py-3 font-bold font-mono text-sm leading-none text-white whitespace-nowrap transition-all hover:bg-blue-700"
+                    className="rounded-sm border border-white/20 px-5 py-3 font-mono text-sm font-bold leading-none text-gray-200 transition-colors hover:border-blue-500 hover:text-white"
                   >
                     {t.techpark}
                   </button>
