@@ -348,6 +348,7 @@
 @media (max-width: 760px) {
   .home-container { width: calc(100% - 2rem); }
   .home-hero-inner, .home-editorial-split { grid-template-columns: minmax(0, 1fr); }
+  .home-hero-copy { position: static; top: auto; }
   .home-capabilities { grid-template-columns: minmax(0, 1fr); }
   .home-capabilities article + article { border-left: 0; border-top: 1px solid var(--home-line); }
   .home-delivery-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
